@@ -1,8 +1,4 @@
-En esta carpeta estará todo lo relacionado con Grafana
-
-
-#Introducción
-
+*En este documento estarán los pasos realizados.*
 
 De momento como desconozco las versiones de Grafana (cuáles trabajan mejor o la mas estaba para este entorno) elegiré la última que ofrecen en Docker: **grafana/grafana:13.3**
 
