@@ -23,16 +23,18 @@ docker pull ubuntu/prometheus:2.50.1-22.04_stable
 
 Al configurar en 'Add Data Sources' me estaba encontrando con un problema que mencionaban en los documentos oficiales y tardé en darme cuenta. Al configurarlo, estaba poniendo http://localhost:9090 pero esto se refiere al localhost del contenedor de Grafana, es decir, que no existe Prometheus ahí. Para ello es necesario hacer un docket network inspect de la red creada, y poner la IP del contenedor de Prometheus, en mi caso era: 172.19.0.2
 
+```
 sudo apt install prometheus-node-exporter
 sudo systemctl enable --now prometheus-node-exporter
 curl -s localhost:9100/metrics | head
-
+```
 
 Crear un bind mount para prometheus.yml, es necesario para añadir, en mi caso:
 
+```
   - job_name: 'node_exporter'
     static_configs:
       - targets: ['10.0.0.6:9100']
-
+```
 
 En grafana crear el dashboard ID 1860
