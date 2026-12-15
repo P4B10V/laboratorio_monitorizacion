@@ -1,0 +1,23 @@
+services:
+  grafana:
+    image: grafana/grafana:13.3
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_storage:/var/lib/grafana
+    networks:
+      - grafana_net
+  prometheus:
+    image: ubuntu/prometheus:3.14-26.04_stable
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - grafana_net
+
+networks:
+  grafana_net:
+
+volumes:
+  grafana_storage:
